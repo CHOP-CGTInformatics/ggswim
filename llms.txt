@@ -24,12 +24,20 @@ follow-up.](reference/figures/README-clinical-example-1.png)
 
 ## Installation
 
-Install the development version from GitHub:
+The release version can be installed from
+[CRAN](https://cran.r-project.org/package=ggswim).
 
 ``` r
 
-# install.packages("devtools")
-devtools::install_github("CHOP-CGTInformatics/ggswim")
+install.packages("ggswim")
+```
+
+You can install the development version of ggswim from
+[GitHub](https://github.com/CHOP-CGTInformatics/ggswim):
+
+``` r
+
+pak::pak("CHOP-CGTInformatics/ggswim")
 ```
 
 ## Make this plot
