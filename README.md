@@ -6,7 +6,13 @@
 <!-- badges: start -->
 
 [![Lifecycle:
-experimental](https://img.shields.io/badge/lifecycle-experimental-orange.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+stable](https://img.shields.io/badge/lifecycle-stable-greeen.svg)](https://lifecycle.r-lib.org/articles/stages.html#stable)
+[![CRAN
+status](https://www.r-pkg.org/badges/version/ggswim)](https://CRAN.R-project.org/package=ggswim)
+[![Downloads Per
+Month](https://cranlogs.r-pkg.org/badges/ggswim)](https://cran.r-project.org/package=ggswim)
+[![Total
+Downloads](https://cranlogs.r-pkg.org/badges/grand-total/ggswim)](https://cran.r-project.org/package=ggswim)
 [![R-CMD-check](https://github.com/CHOP-CGTInformatics/ggswim/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/CHOP-CGTInformatics/ggswim/actions/workflows/R-CMD-check.yaml)
 [![Codecov test
 coverage](https://codecov.io/gh/CHOP-CGTInformatics/ggswim/branch/main/graph/badge.svg)](https://app.codecov.io/gh/CHOP-CGTInformatics/ggswim?branch=main)
@@ -33,11 +39,18 @@ indicate ongoing follow-up.
 
 ## Installation
 
-Install the development version from GitHub:
+The release version can be installed from
+[CRAN](https://cran.r-project.org/package=ggswim).
 
 ``` r
-# install.packages("devtools")
-devtools::install_github("CHOP-CGTInformatics/ggswim")
+install.packages("ggswim")
+```
+
+You can install the development version of ggswim from
+[GitHub](https://github.com/CHOP-CGTInformatics/ggswim):
+
+``` r
+pak::pak("CHOP-CGTInformatics/ggswim")
 ```
 
 ## Make this plot
