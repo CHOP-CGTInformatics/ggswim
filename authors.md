@@ -12,7 +12,7 @@
 ## Citation
 
 Source:
-[`DESCRIPTION`](https://github.com/CHOP-CGTInformatics/ggswim/blob/main/DESCRIPTION)
+[`DESCRIPTION`](https://github.com/CHOP-CGTInformatics/ggswim/blob/v0.1.0/DESCRIPTION)
 
 Hanna R, Kadauke S, Porter E (2026). *ggswim: Create Swimmer Plots with
 'ggplot2'*. R package version 0.1.0,
