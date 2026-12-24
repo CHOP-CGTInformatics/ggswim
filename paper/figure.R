@@ -81,7 +81,7 @@ swimmer_plot <- ggplot() +
   ) +
   scale_x_continuous(breaks = seq(0, 12, 2)) +
   scale_y_discrete(limits = lane_order) +
-  labs(x = "Months since initial treatment", y = "Participant") +
+  labs(x = "Months since initial treatment", y = "Subject") +
   theme_ggswim() +
   theme(plot.margin = margin(8, 12, 8, 8))
 

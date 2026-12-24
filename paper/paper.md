@@ -18,39 +18,37 @@ bibliography: paper.bib
 
 Subjects in a clinical study may start treatment, experience key events, and
 complete or discontinue participation at different times. A swimmer plot shows
-each subject's timeline as a horizontal lane on a shared time axis. Changes in
-the lane's appearance show periods in different states, symbols mark individual
-events, and arrows can indicate ongoing treatment or observation. Reading across
-a lane shows when events occurred and how long each state lasted. Comparing lanes
-shows how an individual subject's course fits into the trial as a whole.
+each subject's timeline as a horizontal lane on a shared time axis. Lane
+segments represent time intervals and can be colored to show disease status.
+Markers identify individual events, and arrows can indicate ongoing treatment
+or follow-up. Reading across a lane shows how long each interval lasted and
+when events occurred. Comparing lanes shows how an individual subject's
+clinical course fits into the trial as a whole.
 This study-wide view can help reviewers unearth patterns that are difficult
 to see in any one timeline, such as events clustering after treatment or
 recurring sequences of clinical events.
 
 Developed as an extension of `ggplot2` [@wickham2016], `ggswim` is an open-source
 R package for creating swimmer plots. It provides layers for lanes, event
-markers, and continuation arrows. Researchers can combine data on intervals,
+markers, and continuation arrows. Researchers can combine data on time intervals,
 discrete events, and study end statuses in a single plot, then customize it
 using familiar `ggplot2` tools. The same approach works for any use case that
 tracks identifiable units over time.
 
 # Statement of need
 
-Clinical researchers and biostatisticians use swimmer plots to examine and
-communicate individual clinical trajectories alongside aggregate results.
+Clinical researchers and biostatisticians use swimmer plots to describe
+individual clinical courses alongside cohort-level summaries.
 For example, a study of CD19 CAR T-cell reinfusion in children with acute
 lymphoblastic leukemia used swimmer plots to show remission intervals and the
 timing of reinfusions, relapse, and death [@myers2024, Figure 2]. Readers can
-see when an event occurred in a subject's clinical course and compare that
-sequence across subjects.
+compare the timing and sequence of these events across subjects.
 
-A subject's clinical record may describe several disease status intervals,
-document events at specific times, and indicate whether observation ended or
-was ongoing at the reporting cutoff. Analysts need a way to visualize the
-subject's clinical course that accounts for all of these elements on a
-shared time axis. The legend helps readers interpret the course by
-distinguishing which marks describe intervals, which mark events, and which
-indicate ongoing activity.
+A subject's clinical course can span several time intervals with different
+disease statuses and include discrete events. Follow-up may have ended or
+still be ongoing at the reporting cutoff. Analysts need to display these
+details on a shared time axis, with a legend that distinguishes intervals,
+events, and ongoing follow-up.
 
 An approachable workflow should let analysts use the `ggplot2` mappings,
 themes, and reporting code they already know. Layers named for lanes, events,
@@ -68,17 +66,16 @@ Analysts can create separate guides by mapping different aesthetics or using
 an extension that supports multiple color scales. They can then configure the
 legend keys to reflect the marks drawn in each layer [@wickham2016].
 
-`swimplot` provides `swimmer_plot()`, a plot constructor, meaning a function
-that creates a new plot object from input data. It takes a data frame and
-column names and returns a `ggplot2` plot that accepts standard layers.
+The `swimmer_plot()` constructor in `swimplot` creates a new `ggplot2` plot
+from a data frame and column names, ready for standard layers.
 Its companion functions return layers for points, lines, text, and arrows
 that can also be added to existing plots with compatible axis mappings
 [@weiss2021].
 
 `ggextreme` provides `ggswimmer()`, a constructor that creates an interactive
 chart from subject-level data and optional event data. Users can explore
-individual records by hovering or clicking. To compose with `ggplot2` layers,
-`graph_plot()` returns the underlying static plot [@sofimahmudi2026].
+individual records by hovering or clicking. Analysts can customize the
+static plot returned by `graph_plot()` with `ggplot2` layers [@sofimahmudi2026].
 
 `ggswim` was designed around independently composable `ggplot2` layers.
 The lane and arrow geoms build on `geom_segment()`, and the marker geom
@@ -104,11 +101,11 @@ legends, and produce static or interactive output (\autoref{tab:swimmer-tools}).
 
 # Software design
 
-The geoms share a horizontal time axis and a vertical axis for subject
-identifiers. The lane layer uses start and end times, and the marker layer
-uses event times. The arrow layer indicates ongoing activity at the end of
-a subject's lane. The subject identifier aligns these elements on the same
-lane.
+The layers share a horizontal time axis and a vertical axis for subject
+identifiers. The lane layer draws a segment between the start and end of
+each time interval. The marker layer uses event times, and the arrow layer
+indicates ongoing activity at the end of a lane. The subject identifier
+aligns these elements on the same lane.
 
 The package follows `ggplot2`'s layer model. Geoms can use their own data and
 aesthetic mappings or inherit them from the plot. Analysts can use standard
@@ -121,16 +118,19 @@ and ongoing follow-up.
 
 The [Getting Started vignette](https://chop-cgtinformatics.github.io/ggswim/articles/ggswim.html)
 illustrates how to prepare data for each layer. Analysts prepare their own
-records with consistent subject identifiers and time coordinates. They
-choose the time origin, interval and event definitions, lane order, and
-criteria for continuation to match their reporting needs.
+records with consistent subject identifiers and time units. They can align
+timelines to a common milestone, such as initial treatment, and choose
+interval and event definitions, lane order, and criteria for continuation to
+match their reporting needs.
 
-In \autoref{fig:swimmer}, colored segments show changes in disease status,
-two symbols distinguish additional treatment from the end of follow-up, and
-arrows identify participants whose follow-up is ongoing. The repository
-includes the synthetic data and R code used to produce the figure.
+In \autoref{fig:swimmer}, time is measured from initial treatment. Colored
+lane segments show disease status over each time interval, and markers
+identify additional treatment or the end of follow-up. Arrows begin at the
+last observed time for subjects still in follow-up at the reporting cutoff.
+The repository includes the synthetic data and R code used to produce the
+figure.
 
-![Swimmer plot for four fictional study participants. Lane colors indicate disease status, symbols mark additional treatment or the end of follow-up, and arrows indicate follow-up ongoing at the reporting cutoff.\label{fig:swimmer}](swimmer-plot.png)
+![Swimmer plot for four fictional study subjects. Lane segment colors indicate disease status over each time interval, markers indicate additional treatment or the end of follow-up, and arrows indicate ongoing follow-up at the reporting cutoff.\label{fig:swimmer}](swimmer-plot.png)
 
 # Research impact statement
 
