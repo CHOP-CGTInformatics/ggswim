@@ -7,9 +7,31 @@ tags:
   - swimmer plots
   - longitudinal data
   - clinical research
-# TODO: Confirm author order, ORCIDs, corresponding author, and affiliations.
-authors: []
-affiliations: []
+# TODO: Confirm corresponding author.
+authors:
+  - name: Richard Hanna
+    orcid: 0009-0005-6496-8154
+    equal-contrib: false
+    affiliation: "1"
+  - name: Ezra Porter
+    orcid: 0000-0002-4690-8343
+    equal-contrib: false
+    affiliation: "1"
+  - name: Stephan Kadauke
+    orcid: 0000-0003-2996-8034
+    equal-contrib: false
+    affiliation: "2, 3, 4, 5"
+affiliations:
+  - name: Department of Pathology and Laboratory Medicine, Children's Hospital of Philadelphia, Philadelphia, Pennsylvania
+    index: 1
+  - name: Department of Biomedical and Health Informatics, Children's Hospital of Philadelphia, Philadelphia, Pennsylvania
+    index: 2
+  - name: Department of Pathology and Laboratory Medicine, Perelman School of Medicine at the University of Pennsylvania, Philadelphia, Pennsylvania
+    index: 3
+  - name: Division of Transfusion Medicine, Children's Hospital of Philadelphia, Pennsylvania
+    index: 4
+  - name: Division of Pathology Informatics, Children's Hospital of Philadelphia, Pennsylvania
+    index: 5
 date: 23 December 2026 # Draft date. Update on submission.
 bibliography: paper.bib
 ---
@@ -67,21 +89,27 @@ an extension that supports multiple color scales. They can then configure the
 legend keys to reflect the marks drawn in each layer [@wickham2016].
 
 The `swimmer_plot()` constructor in `swimplot` creates a new `ggplot2` plot
-from a data frame and column names, ready for standard layers.
-Its companion functions return layers for points, lines, text, and arrows
-that can also be added to existing plots with compatible axis mappings
-[@weiss2021].
+with base lanes defined by a data frame and column names. `swimplot` also
+provides add-on layers for points, lines, text, and arrows. Analysts can add
+these layers to the constructor's output or to another `ggplot2` plot with
+compatible axis mappings. The package vignette shows how to use scale breaks
+and guide overrides to separate legend entries when layers share an
+aesthetic [@weiss2021].
 
-`ggextreme` provides `ggswimmer()`, a constructor that creates an interactive
+The `ggswimmer()` constructor in `ggextreme` creates a new interactive
 chart from subject-level data and optional event data. Users can explore
 individual records by hovering or clicking. Analysts can customize the
 static plot returned by `graph_plot()` with `ggplot2` layers [@sofimahmudi2026].
 
-`ggswim` was designed around independently composable `ggplot2` layers.
+`ggswim` provides lane, marker, and arrow geoms as independent `ggplot2`
+layers. Analysts can add each geom directly to an existing `ggplot2` plot
+with compatible time and subject axes. The lane geom lets analysts map
+interval start and end times and subject identifiers directly with `aes()`.
 The lane and arrow geoms build on `geom_segment()`, and the marker geom
-builds on `geom_text()`. Analysts can add a swimmer layer to an existing plot
-or combine it with other `ggplot2` layers. When two layers map color through
-the same aesthetic, `ggplot2` uses a shared color scale and guide by default.
+builds on `geom_text()`.
+
+When two layers map color through the same aesthetic, `ggplot2` uses a shared
+color scale and guide by default.
 In `ggswim`, lanes use the standard color scale and event symbols use a
 dedicated marker scale. Lane colors and colored markers can therefore appear
 in separate legend groups. A dedicated arrow scale can provide a third group
@@ -90,7 +118,7 @@ for continuation arrows.
 The four approaches differ in how analysts assemble plots, organize
 legends, and produce static or interactive output (\autoref{tab:swimmer-tools}).
 
-| Package     | Swimmer plot constructor | Lane layer with direct `aes()` mappings | Swimmer layers for existing plots | Dedicated marker and arrow legend scales | Static ggplot object | Interactive widget |
+| Package     | Swimmer plot constructor | Lane layer with direct `aes()` mappings | Swimmer-specific event and arrow layers | Dedicated marker and arrow legend scales | Static ggplot object | Interactive widget |
 |:------------|:-------------:|:---------------:|:---------------:|:----------------:|:----------:|:------------:|
 | `ggplot2`   |               | x               |                 |                  | x          |              |
 | `swimplot`  | x             |                 | x               |                  | x          |              |
@@ -153,11 +181,12 @@ available on [GitHub](https://github.com/CHOP-CGTInformatics/ggswim).
 
 # AI usage disclosure
 
-OpenAI Codex (GPT-6) assisted with drafting this manuscript, identifying
-references, and writing and checking the R script for the example figure.
+OpenAI Codex (GPT-6) assisted with drafting and editing the manuscript,
+locating and checking references, and writing and running the R script for
+the example figure.
 
-<!-- TODO: Confirm any other AI use and document the authors' review, edits,
-validation, and ownership of the core design decisions before submission. -->
+<!-- TODO: Disclose any additional AI use. Confirm that the authors reviewed,
+edited, and validated all AI-assisted outputs and made the core design decisions. -->
 
 # Acknowledgements
 
